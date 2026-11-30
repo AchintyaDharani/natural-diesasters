@@ -2,13 +2,38 @@
 
 [ext_resource type="Script" uid="uid://bqqp5wvvb5yf5" path="res://scripts/building_3.gd" id="1_2h4hy"]
 [ext_resource type="Texture2D" uid="uid://cbagsk0uvcuic" path="res://graphics/house/Building_3.png" id="2_oberj"]
+[ext_resource type="Texture2D" uid="uid://2pvm4habfqwc" path="res://graphics/buttons/Flood/flooded assets/Broken_3_Flooded_1.png" id="3_mwsvb"]
 [ext_resource type="Texture2D" uid="uid://bq1pi1yfd8hyy" path="res://graphics/house/Broken_3.png" id="3_yn37s"]
+[ext_resource type="Texture2D" uid="uid://dvbm4n7tkvyrc" path="res://graphics/buttons/Flood/flooded assets/Building_3_Flooded_1.png" id="4_6hnqd"]
 [ext_resource type="AudioStream" uid="uid://ddki724bqln1g" path="res://Assets/audio/floraphonic-wood-smash-5-170421.mp3" id="4_oberj"]
+[ext_resource type="Texture2D" uid="uid://df3d36l8ybyjy" path="res://graphics/buttons/Flood/flooded assets/Broken_3_Flooded_2.png" id="4_rdlxt"]
+[ext_resource type="Texture2D" uid="uid://dxkn1uir6jdry" path="res://graphics/buttons/Flood/flooded assets/Broken_3_Flooded_3.png" id="5_6c4ml"]
+[ext_resource type="Texture2D" uid="uid://lardpeengpvd" path="res://graphics/buttons/Flood/flooded assets/Building_3_Flooded_2.png" id="5_gq60p"]
+[ext_resource type="Texture2D" uid="uid://dtgim2pdod1e" path="res://graphics/buttons/Flood/flooded assets/Building_3_Flooded_3.png" id="6_mjsyj"]
 
 [node name="building_3" type="StaticBody2D" unique_id=1619457780]
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_2h4hy")
+
+[node name="Broken3" type="Sprite2D" parent="." unique_id=1718655485]
+position = Vector2(0, 72)
+texture = ExtResource("3_yn37s")
+
+[node name="Broken3Flooded1" type="Sprite2D" parent="." unique_id=190952799]
+visible = false
+position = Vector2(0, 73)
+texture = ExtResource("3_mwsvb")
+
+[node name="Broken3Flooded2" type="Sprite2D" parent="." unique_id=1916549802]
+visible = false
+position = Vector2(0, 71)
+texture = ExtResource("4_rdlxt")
+
+[node name="Broken3Flooded3" type="Sprite2D" parent="." unique_id=1145181153]
+visible = false
+position = Vector2(0, 71)
+texture = ExtResource("5_6c4ml")
 
 [node name="Building3" type="Sprite2D" parent="." unique_id=2112091146]
 texture = ExtResource("2_oberj")
@@ -25,28 +50,19 @@ collision_mask = 2
 position = Vector2(14, 84)
 polygon = PackedVector2Array(-188, -13, -15, 87, 156, -12, -11, -120)
 
-[node name="Broken3" type="Sprite2D" parent="." unique_id=1718655485]
+[node name="Flooding_1" type="Sprite2D" parent="." unique_id=1070767659]
 visible = false
-position = Vector2(0, 72)
-texture = ExtResource("3_yn37s")
+texture = ExtResource("4_6hnqd")
 
-[node name="Flooding_1" type="Polygon2D" parent="." unique_id=1349595496]
+[node name="Flooding_2" type="Sprite2D" parent="." unique_id=766388499]
 visible = false
-position = Vector2(0, 30)
-color = Color(0.70980394, 1, 1, 0.49803922)
-polygon = PackedVector2Array(-44, 54, -84, 77, -152, 40, -152, 22, -179, 37, 0, 140, 175, 38, 137, 13, 138, 47, 41, 104)
+position = Vector2(0, -1)
+texture = ExtResource("5_gq60p")
 
-[node name="Flooding_2" type="Polygon2D" parent="." unique_id=1292917668]
+[node name="Flooding_3" type="Sprite2D" parent="." unique_id=2008918492]
 visible = false
-position = Vector2(1, 34)
-color = Color(0.1254902, 0.61960787, 1, 0.7411765)
-polygon = PackedVector2Array(-87, 21, -153, -14, -208, 17, 0, 138, 184, 30, 135, 1, 38, 52, -47, 5)
-
-[node name="Flooding_3" type="Polygon2D" parent="." unique_id=993576883]
-visible = false
-position = Vector2(3, 33)
-color = Color(0.35686275, 1, 1, 0.83137256)
-polygon = PackedVector2Array(-159, -120, -5, -201, 52, -141, 52, -98, 134, -18, 135, 1, 182, 31, -1, 137, -211, 18, -156, -14)
+position = Vector2(0, -1)
+texture = ExtResource("6_mjsyj")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=789169079]
 stream = ExtResource("4_oberj")

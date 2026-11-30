@@ -10,7 +10,11 @@ signal destroyed_building
 @onready var f1 = $Flooding_1
 @onready var f2 = $Flooding_2
 @onready var f3 = $Flooding_3
+@onready var b1 = $Broken1Flooded1
+@onready var b2 = $Broken1Flooded2
+@onready var b3 = $Broken1Flooded3
 @onready var sfx = $AudioStreamPlayer
+var counter = 1
 
 func _ready() -> void:
 	$Broken1.hide()
@@ -40,13 +44,17 @@ func damage_effect() -> void:
 
 
 func flood():
-	match Global.flood_level:
-		1:
-			f1.visible = true
-		2:
-			f2.visible = true
-		3:
-			f3.visible = true
-		_:
-			pass
+	if Global.flood_level == 1 and counter == 1:
+		f1.visible = true
+		b1.visible = true
+		counter += 1
+	if Global.flood_level == 2 and counter == 2:
+		f2.visible = true
+		b2.visible = true
+		counter += 1
+	if Global.flood_level == 3 and counter == 3:
+		f3.visible = true
+		b3.visible = true
+		counter += 1
+	
  

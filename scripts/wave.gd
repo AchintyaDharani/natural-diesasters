@@ -3,6 +3,7 @@ extends Area2D
 var damage = 5
 @onready var levelscn = $".."
 var list = []
+var counter = 1
 
 var level:int = -1:
 	set(value):
@@ -34,21 +35,20 @@ func _on_level_changed():
 
 func _process(_delta: float) -> void:
 	level = Global.wave_level
+	print(Global.flood_level)
 
 func increase_flood_level():
-	if Global.flood_level == 0 and Global.wave_level == 1:
+	if Global.flood_level == 0 and Global.wave_level >= 1:
 		Global.flood_level +=1
 		levelscn.flood()
 		for i in list:
 			i.flood()
-		
-	if Global.flood_level == 1 and Global.wave_level == 3:
+	elif Global.flood_level == 1 and Global.wave_level >= 3:
 		Global.flood_level +=1
 		levelscn.flood()
 		for i in list:
 			i.flood()
-			
-	if Global.flood_level == 2 and Global.wave_level == 5:
+	elif Global.flood_level == 2 and Global.wave_level >= 5:
 		Global.flood_level +=1
 		levelscn.flood()
 		for i in list:

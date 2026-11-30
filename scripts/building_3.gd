@@ -7,10 +7,14 @@ var disasters = ["tornado", "earthquake", "lightning", "flood"]
 var multipliers = [2, 2, .5, 1]
 var local_scale = Vector2(.6,.6)
 signal destroyed_building
-@onready var f1: Polygon2D = $Flooding_1
-@onready var f2: Polygon2D = $Flooding_2
-@onready var f3: Polygon2D = $Flooding_3
+@onready var f1 = $Flooding_1
+@onready var f2 = $Flooding_2
+@onready var f3 = $Flooding_3
+@onready var b1 = $Broken3Flooded1
+@onready var b2 = $Broken3Flooded2
+@onready var b3 = $Broken3Flooded3
 @onready var sfx = $AudioStreamPlayer
+var counter = 1
 
 
 
@@ -41,13 +45,16 @@ func damage_effect() -> void:
 	tween.tween_property(self, "scale", local_scale, 0.05).from(local_scale * 1.15)
 
 func flood():
-	match Global.flood_level:
-		1:
-			f1.visible = true
-		2:
-			f2.visible = true
-		3:
-			f3.visible = true
-		_:
-			pass
+	if Global.flood_level == 1 and counter == 1:
+		f1.visible = true
+		b1.visible = true
+		counter += 1
+	if Global.flood_level == 2 and counter == 2:
+		f2.visible = true
+		b2.visible = true
+		counter += 1
+	if Global.flood_level == 3 and counter == 3:
+		f3.visible = true
+		b3.visible = true
+		counter += 1
  
