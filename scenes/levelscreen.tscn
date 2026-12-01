@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ccly8oxuirau0"]
 
+[ext_resource type="Texture2D" uid="uid://d1lhvvwc43fji" path="res://graphics/buttons/UI/Mainmenu.png" id="1_0e0u1"]
 [ext_resource type="Theme" uid="uid://blkgg1f1whplk" path="res://scripts/new_theme.tres" id="1_72efy"]
-[ext_resource type="Texture2D" uid="uid://dhq1ai2o2xnk1" path="res://graphics/buttons/Tornado/BG_Tornado.png" id="1_oq732"]
 [ext_resource type="Texture2D" uid="uid://bb1bw4iniwxma" path="res://graphics/buttons/UI/BG_Text.png" id="2_duc3y"]
 [ext_resource type="Script" uid="uid://da0bnurjjdqg7" path="res://scripts/lvlscreen_1_button.gd" id="4_6stni"]
 [ext_resource type="PackedScene" uid="uid://eapgh2kvh231" path="res://scenes/button_press_component.tscn" id="5_d5hda"]
@@ -21,11 +21,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1613242238]
+position = Vector2(978, 662)
+texture = ExtResource("1_0e0u1")
+
 [node name="BG" type="TextureRect" parent="." unique_id=302077930]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("1_oq732")
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -271.385
+offset_top = -103.115
+offset_right = 303.615
+offset_bottom = 344.245
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0e0u1")
 
 [node name="Text" type="HBoxContainer" parent="." unique_id=679130162]
 layout_mode = 1
