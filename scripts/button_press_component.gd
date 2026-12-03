@@ -1,6 +1,7 @@
 extends Node
 class_name ButtonComponent
 
+@onready var credits = $"../../../.."
 var parent
 
 
@@ -19,3 +20,4 @@ func _press_button() -> void:
 	tween.parallel().tween_property(parent, "rotation", randf_range(-0.2, 0.2), 0.2)
 	tween.tween_property(parent, "scale", Vector2.ONE, 0.2)
 	tween.parallel().tween_property(parent, "rotation", 0.0, 0.2)
+	
