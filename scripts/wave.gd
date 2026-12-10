@@ -35,7 +35,6 @@ func _on_level_changed():
 
 func _process(_delta: float) -> void:
 	level = Global.wave_level
-	print(Global.flood_level)
 
 func increase_flood_level():
 	if Global.flood_level == 0 and Global.wave_level >= 1:

@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://buy8tiq2sw0w"]
+
+[ext_resource type="Texture2D" uid="uid://c4ln750kt1e23" path="res://graphics/buttons/UI/blankbox.png" id="1_8gwij"]
+[ext_resource type="Script" uid="uid://b2l3s4dgvmkge" path="res://scripts/credits.gd" id="1_mah5v"]
+[ext_resource type="Texture2D" uid="uid://cmvbhuugfx35n" path="res://graphics/buttons/UI/Back.png" id="2_mah5v"]
+[ext_resource type="Texture2D" uid="uid://c88e07xfwumul" path="res://graphics/buttons/UI/Back_Pressed.png" id="3_kyhnv"]
+[ext_resource type="Texture2D" uid="uid://g04byq5mhmr7" path="res://graphics/buttons/UI/Back_Hover.png" id="4_ooihk"]
+[ext_resource type="PackedScene" uid="uid://eapgh2kvh231" path="res://scenes/button_press_component.tscn" id="5_ih6pn"]
+[ext_resource type="Script" uid="uid://b2kpi2kfjmi5" path="res://scripts/back2.gd" id="6_kyhnv"]
+
+[node name="Credits" type="Control" unique_id=718457928]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mah5v")
+
+[node name="blur" type="ColorRect" parent="." unique_id=1436454038]
+self_modulate = Color(1, 1, 1, 0.5411765)
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.24477637, 0.2447764, 0.24477637, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=233969700]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -297.5
+offset_top = -410.0
+offset_right = 297.5
+offset_bottom = 410.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_8gwij")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect" unique_id=1906704958]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="TextureRect/VBoxContainer" unique_id=1218483809]
+layout_mode = 2
+theme_override_font_sizes/font_size = 97
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="Top Right" type="HBoxContainer" parent="." unique_id=512329248]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -3559.9966
+offset_right = -0.00048828125
+offset_bottom = 819.99994
+grow_horizontal = 0
+scale = Vector2(0.1, 0.1)
+pivot_offset_ratio = Vector2(1, 0)
+theme_override_constants/separation = 100
+alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Top Right" unique_id=196477822]
+custom_minimum_size = Vector2(600, 600)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+
+[node name="Back" type="TextureButton" parent="Top Right/HBoxContainer" unique_id=1249505756]
+custom_minimum_size = Vector2(600, 600)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture_normal = ExtResource("2_mah5v")
+texture_pressed = ExtResource("3_kyhnv")
+texture_hover = ExtResource("4_ooihk")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("6_kyhnv")
+
+[node name="ButtonPressComponent" parent="Top Right/HBoxContainer/Back" unique_id=247894837 instance=ExtResource("5_ih6pn")]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Top Right/HBoxContainer" unique_id=1639950646]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[connection signal="pressed" from="Top Right/HBoxContainer/Back" to="Top Right/HBoxContainer/Back" method="_on_pressed"]
