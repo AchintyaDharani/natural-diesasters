@@ -5,7 +5,7 @@ var tornado_level = 0
 var earthquake_level = 0
 var lightning_level = 0
 var flood_level = 0
-var wave_level = 5
+var wave_level = 0
 
 func reset():
 	coins = 0
