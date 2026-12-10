@@ -15,7 +15,7 @@ var level:int = -1:
 func _on_level_changed():
 	match level:
 		0:
-			damage = 30
+			damage = 30000
 		1:
 			damage = 40
 		2:

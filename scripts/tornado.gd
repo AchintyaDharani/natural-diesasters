@@ -6,6 +6,7 @@ var damage = 5
 var rng = RandomNumberGenerator.new()
 @onready var nullvector = Vector2(0, 0)
 
+
 var level:int = -1:
 	set(value):
 		if value == level:
@@ -68,7 +69,8 @@ func update_direction(direction):
 
 func _on_area_2d_body_entered(body) -> void:
 	body.take_damage(damage, "tornado")
-
+	if body.destroyed:
+		add_collision_exception_with(body)
 func activate():
 	process_mode = PROCESS_MODE_INHERIT
 

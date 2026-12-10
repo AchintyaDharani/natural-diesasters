@@ -143,7 +143,7 @@ func spawn_earthquake():
 	hud.disable_button()
 	var instance = earthquake.instantiate()
 	add_child(instance)
-	move_child(instance, 5)
+	move_child(instance, 8)
 	scene = instance
 	instance.scale = earthquake_scaling
 	e_placing = true

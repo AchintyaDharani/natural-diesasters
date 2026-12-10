@@ -710,15 +710,11 @@ scale = Vector2(0.6, 0.6)
 position = Vector2(470, 436)
 scale = Vector2(0.6, 0.6)
 
+[node name="Building23" parent="." unique_id=1657506556 groups=["buildings"] instance=ExtResource("7_bee8o")]
+position = Vector2(833, 154)
+scale = Vector2(0.6, 0.6)
+
 [node name="Building27" parent="." unique_id=631390923 groups=["buildings"] instance=ExtResource("7_bee8o")]
-position = Vector2(847.00006, 284)
-scale = Vector2(0.6, 0.6)
-
-[node name="Building33" parent="." unique_id=218752801 groups=["buildings"] instance=ExtResource("7_bee8o")]
-position = Vector2(847.00006, 284)
-scale = Vector2(0.6, 0.6)
-
-[node name="Building34" parent="." unique_id=1570767545 groups=["buildings"] instance=ExtResource("7_bee8o")]
 position = Vector2(847.00006, 284)
 scale = Vector2(0.6, 0.6)
 
@@ -728,10 +724,6 @@ scale = Vector2(0.6, 0.6)
 
 [node name="Building22" parent="." unique_id=647799187 groups=["buildings"] instance=ExtResource("7_bee8o")]
 position = Vector2(800, 1016)
-scale = Vector2(0.6, 0.6)
-
-[node name="Building23" parent="." unique_id=1657506556 groups=["buildings"] instance=ExtResource("7_bee8o")]
-position = Vector2(833, 154)
 scale = Vector2(0.6, 0.6)
 
 [node name="Building24" parent="." unique_id=1765184506 groups=["buildings"] instance=ExtResource("7_bee8o")]
