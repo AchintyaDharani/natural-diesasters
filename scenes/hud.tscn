@@ -36,9 +36,9 @@ script = ExtResource("1_hd3ao")
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -3559.9966
+offset_left = -4639.9956
 offset_right = -0.00048828125
-offset_bottom = 819.99994
+offset_bottom = 1479.9999
 grow_horizontal = 0
 scale = Vector2(0.1, 0.1)
 pivot_offset_ratio = Vector2(1, 0)
@@ -46,8 +46,8 @@ theme_override_constants/separation = 100
 alignment = 2
 
 [node name="Currency_UI" type="Sprite2D" parent="Top Right" unique_id=1842098276]
-position = Vector2(1300, 410)
-scale = Vector2(5.999998, 5.999998)
+position = Vector2(1370, 740.0001)
+scale = Vector2(9, 9)
 texture = ExtResource("1_ahhtf")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="Top Right" unique_id=1812170695]
@@ -56,10 +56,10 @@ layout_mode = 2
 size_flags_horizontal = 6
 
 [node name="coin count" type="Label" parent="Top Right/HBoxContainer2" unique_id=1134594414]
-custom_minimum_size = Vector2(930, 356)
+custom_minimum_size = Vector2(2000, 600)
 layout_mode = 2
 size_flags_horizontal = 2
-theme_override_font_sizes/font_size = 200
+theme_override_font_sizes/font_size = 350
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("2_uo2fv")
@@ -71,7 +71,7 @@ size_flags_horizontal = 10
 size_flags_vertical = 4
 
 [node name="Shop" type="TextureButton" parent="Top Right/HBoxContainer" unique_id=907536374]
-custom_minimum_size = Vector2(600, 600)
+custom_minimum_size = Vector2(900, 900)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
@@ -90,8 +90,8 @@ layout_mode = 2
 
 [node name="Top Left" type="HBoxContainer" parent="." unique_id=1874554733]
 custom_minimum_size = Vector2(3559.996, 820)
-offset_right = 3559.996
-offset_bottom = 820.0
+offset_right = 4319.9995
+offset_bottom = 1409.9999
 scale = Vector2(0.1, 0.1)
 theme_override_constants/separation = 100
 
@@ -106,7 +106,7 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
 [node name="Pause" type="TextureButton" parent="Top Left/HBoxContainer" unique_id=691071370]
-custom_minimum_size = Vector2(600, 600)
+custom_minimum_size = Vector2(900, 900)
 layout_mode = 2
 texture_normal = ExtResource("7_eld54")
 texture_pressed = ExtResource("8_3swnk")
@@ -121,17 +121,18 @@ custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 
 [node name="Timer_UI" type="Sprite2D" parent="Top Left" unique_id=751689432]
-position = Vector2(2299.9998, 409.99997)
-scale = Vector2(5.9999995, 5.9999995)
+position = Vector2(3400, 700)
+scale = Vector2(9, 9)
 texture = ExtResource("11_eld54")
 
 [node name="H" type="HBoxContainer" parent="Top Left" unique_id=2143021642]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="countdown" type="Label" parent="Top Left/H" unique_id=259431097]
-custom_minimum_size = Vector2(930, 356)
+custom_minimum_size = Vector2(2500, 500)
 layout_mode = 2
-theme_override_font_sizes/font_size = 200
+theme_override_font_sizes/font_size = 350
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("6_5pdws")

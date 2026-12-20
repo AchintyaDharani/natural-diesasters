@@ -16,17 +16,17 @@ var explanations = [
 	Adds 1 more Tornado
 	Reduces cooldown",
 	
-	"Increases damage by 30%
+	"Increases damage by 33%
 	Increases size by 20%
 	Adds 1 more Tornado
 	Reduces cooldown",
 	
-	"Increases damage by 25%
+	"Increases damage by 55%
 	Increases size by 16%
 	Adds 1 more Tornado
 	Reduces cooldown",
 	
-	"Increases damage by 20%
+	"Increases damage by 33%
 	Increases size by 14%
 	Adds 1 more Tornado
 	Reduces cooldown",

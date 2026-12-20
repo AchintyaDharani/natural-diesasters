@@ -26,9 +26,9 @@ func _on_level_changed():
 		3:
 			damage = 20
 		4:
-			damage = 25
-		5:
 			damage = 30
+		5:
+			damage = 40
 
 func _ready():
 	match Global.tornado_level:

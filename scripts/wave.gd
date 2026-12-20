@@ -16,22 +16,22 @@ var level:int = -1:
 func _on_level_changed():
 	match level:
 		0:
-			damage = 5
+			damage = 2
 
 		1:
-			damage = 8
+			damage = 3
 
 		2: 
-			damage = 12 
+			damage = 4
 
 		3:
-			damage = 15
+			damage = 6
 
 		4:
-			damage = 18
+			damage = 8
 
 		5:
-			damage = 25
+			damage = 11
 
 func _process(_delta: float) -> void:
 	level = Global.wave_level

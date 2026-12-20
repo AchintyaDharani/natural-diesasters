@@ -4,13 +4,13 @@ extends Control
 @onready var list = []
 @onready var label = $VBoxContainer2/Label
 @onready var cost = $VBoxContainer2/cost
-var costs = [450, 500, 600, 650, 750]
+var costs = [550, 650, 700, 850, 1100]
 var explanations = [
-	"Increases damage by 60%",
 	"Increases damage by 50%",
-	"Increases damage by 25%",
-	"Increases damage by 20%",
-	"Increases damage by 39%"
+	"Increases damage by 33%",
+	"Increases damage by 50%",
+	"Increases damage by 33%",
+	"Increases damage by 38%"
 ]
 
 func _ready() -> void:

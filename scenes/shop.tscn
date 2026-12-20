@@ -160,15 +160,16 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 40
 
 [node name="Top Right" type="HBoxContainer" parent="." unique_id=640803661]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -3559.9966
+offset_left = -5189.9956
 offset_right = -0.00048828125
-offset_bottom = 819.99994
+offset_bottom = 1509.9999
 grow_horizontal = 0
 scale = Vector2(0.1, 0.1)
 pivot_offset_ratio = Vector2(1, 0)
@@ -176,20 +177,19 @@ theme_override_constants/separation = 100
 alignment = 2
 
 [node name="Currency_UI" type="Sprite2D" parent="Top Right" unique_id=916566740]
-position = Vector2(1300, 410)
-scale = Vector2(5.999998, 5.999998)
+position = Vector2(1920.002, 740.0001)
+scale = Vector2(9, 9)
 texture = ExtResource("3_032fp")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="Top Right" unique_id=1340837527]
-custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
-size_flags_horizontal = 6
+size_flags_horizontal = 10
 
 [node name="coin count" type="Label" parent="Top Right/HBoxContainer2" unique_id=1463655108]
-custom_minimum_size = Vector2(930, 356)
+custom_minimum_size = Vector2(2000, 600)
 layout_mode = 2
-size_flags_horizontal = 2
-theme_override_font_sizes/font_size = 200
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 450
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("4_2fc2m")
@@ -201,7 +201,7 @@ size_flags_horizontal = 10
 size_flags_vertical = 4
 
 [node name="Back" type="TextureButton" parent="Top Right/HBoxContainer" unique_id=2138484848]
-custom_minimum_size = Vector2(600, 600)
+custom_minimum_size = Vector2(900, 900)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
