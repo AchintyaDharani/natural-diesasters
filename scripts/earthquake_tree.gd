@@ -21,6 +21,12 @@ var explanations = [
 	"Increases damage by 50%
 	Increases size by 33%"
 ]
+@onready var back: TextureButton = $"Top Right/HBoxContainer/Back"
+@onready var texture_button_1: TextureButton = $ScrollContainer/CenterContainer/VBoxContainer/TextureButton1
+@onready var texture_button_2: TextureButton = $ScrollContainer/CenterContainer/VBoxContainer/TextureButton2
+@onready var texture_button_3: TextureButton = $ScrollContainer/CenterContainer/VBoxContainer/TextureButton3
+@onready var texture_button_4: TextureButton = $ScrollContainer/CenterContainer/VBoxContainer/TextureButton4
+@onready var texture_button_5: TextureButton = $ScrollContainer/CenterContainer/VBoxContainer/TextureButton5
 
 func _ready() -> void:
 	for i in tree.get_children():
@@ -53,12 +59,14 @@ func _process(_delta: float) -> void:
 func _on_back_pressed() -> void:
 	self.get_parent().tree_open = false
 	self.queue_free()
+	back.get_child(0)._press_button()
 
 
 func _on_texture_button_1_pressed() -> void:
 	if Global.coins >= costs[0]:
 		Global.earthquake_level = 1
 		Global.coins -= costs[0]
+		texture_button_1.get_child(0)._press_button()
 	else:
 		pass
 
@@ -67,6 +75,7 @@ func _on_texture_button_2_pressed() -> void:
 	if Global.coins >= costs[1]:
 		Global.earthquake_level = 2
 		Global.coins -= costs[1]
+		texture_button_2.get_child(0)._press_button()
 	else:
 		pass
 
@@ -75,6 +84,7 @@ func _on_texture_button_3_pressed() -> void:
 	if Global.coins >= costs[2]:
 		Global.earthquake_level = 3
 		Global.coins -= costs[2]
+		texture_button_3.get_child(0)._press_button()
 	else:
 		pass
 
@@ -83,6 +93,7 @@ func _on_texture_button_4_pressed() -> void:
 	if Global.coins >= costs[3]:
 		Global.earthquake_level = 4
 		Global.coins -= costs[3]
+		texture_button_4.get_child(0)._press_button()
 	else:
 		pass
 
@@ -91,5 +102,6 @@ func _on_texture_button_5_pressed() -> void:
 	if Global.coins >= costs[4]:
 		Global.earthquake_level = 5
 		Global.coins -= costs[4]
+		texture_button_5.get_child(0)._press_button()
 	else:
 		pass
