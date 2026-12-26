@@ -1,4 +1,5 @@
 extends CanvasLayer
+## Spielanzeige: Katastrophen-Buttons, Cooldowns, Shop und Pause.
 
 @onready var map_1: Node2D = $".."
 @onready var color_rect: ColorRect = $ColorRect
@@ -31,6 +32,7 @@ var level:int = -1:
 		_on_level_changed()
 
 
+## Passt den Tornado-Cooldown an die Stufe an.
 func _on_level_changed():
 	match level:
 		0:
@@ -47,12 +49,14 @@ func _on_level_changed():
 			cd.wait_time = 2.1
 
 # Called when the node enters the scene tree for the first time.
+## Blendet Limit-Hinweis und Abdunkelung aus.
 func _ready() -> void:
 	maxt.hide()
 	color_rect.visible = false
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+## Esc öffnet die Pause; aktualisiert die Cooldown-Anzeigen.
 func _process(_delta: float) -> void:
 	level = Global.tornado_level
 	if Input.is_action_just_pressed("esc") and shop_open == false:
@@ -76,17 +80,21 @@ func _process(_delta: float) -> void:
 		label4.text = ""
 
 
+## Tornado-Button.
 func _on_button_pressed() -> void:
 	button.disabled = true
 	cd.start()
 	map_1.spawn_tornado()
 
+## Dunkelt den Bildschirm ab.
 func blur():
 	color_rect.visible = true
 
+## Hebt die Abdunkelung auf.
 func unblur():
 	color_rect.visible = false
 	
+## Sperrt Buttons und pausiert Cooldowns während des Platzierens.
 func disable_button():
 	button.disabled = true
 	button2.disabled = true
@@ -96,6 +104,7 @@ func disable_button():
 	cd3.paused = true
 	cd4.paused = true
 
+## Gibt Buttons und Cooldowns wieder frei.
 func enable_button():
 	if cd.time_left == 0 and t_locked == false:
 		button.disabled = false
@@ -110,60 +119,72 @@ func enable_button():
 
 
 
+## Öffnet den Shop.
 func _on_shop_pressed() -> void:
 	shop_open = true
 	var instance = shop.instantiate()
 	add_child(instance)
 
 
+## Erdbeben-Button.
 func _on_button_2_pressed() -> void:
 	button2.disabled = true
 	cd2.start()
 	map_1.spawn_earthquake()
 
 
+## Pausiert das Spiel und öffnet das Pausenmenü.
 func _on_pause_pressed() -> void:
 	get_tree().paused = true
 	var instance = pausemenu.instantiate()
 	add_child(instance)
 
 
+## Blitz-Button.
 func _on_button_3_pressed() -> void:
 	button3.disabled = true
 	cd3.start()
 	map_1.spawn_lightning()
 
 
+## Tornado wieder verfügbar, sofern nicht gesperrt.
 func _on_cooldown_nado_timeout() -> void:
 	if t_locked == false:
 		button.disabled = false
 
 
+## Erdbeben wieder verfügbar.
 func _on_cooldown_quake_timeout() -> void:
 	button2.disabled = false
 
 
+## Blitz wieder verfügbar.
 func _on_cooldown_lightning_timeout() -> void:
 	button3.disabled = false
 
+## Sperrt den Tornado-Button (Limit erreicht).
 func lock_nado():
 	t_locked = true
 	button.disabled = true
 
+## Entsperrt den Tornado-Button.
 func unlock_nado():
 	t_locked = false
 	button.disabled = false
 
 
+## Flut-Button.
 func _on_button_4_pressed() -> void:
 	button4.disabled = true
 	cd4.start()
 	map_1.spawn_tsunami()
 
 
+## Flut wieder verfügbar.
 func _on_cooldown_flood_timeout() -> void:
 	button4.disabled = false
 
 
+## Zeit abgelaufen: Level verloren.
 func _on_timer_timeout() -> void:
 	lost.emit()

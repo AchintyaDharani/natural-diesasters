@@ -1,4 +1,5 @@
 extends CharacterBody2D
+## Tornado: bewegt sich, prallt ab und beschädigt Gebäude.
 
 
 var speed = 300.0
@@ -15,21 +16,23 @@ var level:int = -1:
 		_on_level_changed()
 
 
+## Schaden je Stufe.
 func _on_level_changed():
 	match level:
 		0:
-			damage = 5
+			damage = 8
 		1:
-			damage = 10
+			damage = 16
 		2: 
-			damage = 15
-		3:
 			damage = 20
+		3:
+			damage = 26
 		4:
-			damage = 30
+			damage = 32
 		5:
-			damage = 40
+			damage = 45
 
+## Grösse je Stufe; bleibt bis zur Aktivierung inaktiv.
 func _ready():
 	match Global.tornado_level:
 		0:
@@ -50,15 +53,18 @@ func _ready():
 	
 
 
+## Bewegung mit Abprallen.
 func _physics_process(delta: float) -> void:
 	var collision = move_and_collide(velocity * delta)
 	if collision:
 		velocity = velocity.bounce(collision.get_normal())
 
 
+## Übernimmt die aktuelle Stufe.
 func _process(_delta: float) -> void:
 	level = Global.tornado_level
 
+## Setzt die Flugrichtung (zufällig, falls keine gewählt).
 func update_direction(direction):
 	if direction == nullvector:
 		var n1 = rng.randf_range(-1,1)
@@ -67,13 +73,16 @@ func update_direction(direction):
 	velocity = direction.normalized() * speed
 
 
+## Beschädigt das Gebäude; durch zerstörte wird hindurchgeflogen.
 func _on_area_2d_body_entered(body) -> void:
 	body.take_damage(damage, "tornado")
 	if body.destroyed:
 		add_collision_exception_with(body)
+## Startet den Tornado.
 func activate():
 	process_mode = PROCESS_MODE_INHERIT
 
 
+## Entfernt den Tornado nach Ablauf.
 func _on_timer_timeout() -> void:
 	self.queue_free()
