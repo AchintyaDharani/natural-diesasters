@@ -1,6 +1,7 @@
 extends StaticBody2D
+## Kleines Gebäude.
 
-var hp = 600
+var hp = 900
 var mancount = 4
 var destroyed := false
 var disasters = ["tornado", "earthquake", "lightning", "flood"]
@@ -19,9 +20,11 @@ signal destroyed_building
 @onready var intact_sprites = [building, f1, f2, f3]
 @onready var broken_sprites = [brokenb, b1, b2, b3]
 
+## Zeigt den passenden Sprite an.
 func _ready() -> void:
 	update_visuals()
 
+## Zieht Schaden (mit Faktor je Katastrophe) ab, gibt Münzen und zerstört das Gebäude bei 0 HP.
 func take_damage(damage, type):
 	if destroyed:
 		return
@@ -37,6 +40,7 @@ func take_damage(damage, type):
 		destroyed_building.emit()
 		sfx.play()
 		
+## Kurzes Aufpoppen bei einem Treffer.
 func damage_effect() -> void:
 	var tween = create_tween()
 	tween.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BOUNCE)
@@ -44,10 +48,12 @@ func damage_effect() -> void:
 	tween.tween_property(self, "scale", local_scale, 0.05).from(local_scale * 1.15)
 
 
+## Aktualisiert den Sprite nach steigendem Wasser.
 func flood():
 	update_visuals()
 	
 
+## Zeigt den Sprite je nach Zustand (ganz/kaputt) und Wasserstand.
 func update_visuals():
 	var level = clampi(Global.flood_level, 0, 3)
 	var show_set = broken_sprites if destroyed else intact_sprites

@@ -1,5 +1,6 @@
 extends Node
 class_name ButtonComponent
+## Wiederverwendbare Klick-Animation und Klick-Sound für den Eltern-Button.
 
 @onready var credits = $"../../../.."
 var parent
@@ -8,6 +9,7 @@ var parent
 func _ready() -> void:
 	parent = get_parent()
 
+## Spielt den Sound ab; vergrössert und dreht den Button kurz.
 func _press_button() -> void:
 	if !parent:
 		return

@@ -1,4 +1,5 @@
 extends Node2D
+## Levellogik: Katastrophen platzieren, Gewinnen und Verlieren.
 @onready var tornado = preload("res://scenes/tornado.tscn")
 @onready var arrow = preload("res://scenes/arrow.tscn")
 @onready var earthquake = preload("res://scenes/earthquake.tscn")
@@ -38,6 +39,7 @@ var tornado_level:int = 0:
 var switch = 0
 
 
+## Setzt die maximale Anzahl Tornados je Stufe.
 func _on_tornado_level_changed():
 	match tornado_level:
 		0:
@@ -57,6 +59,7 @@ func _on_tornado_level_changed():
 
 
 # Called when the node enters the scene tree for the first time.
+## Verbindet die Gebäude-Signale.
 func _ready() -> void:
 	win_screen.hide()
 	lose_screen.hide()
@@ -64,6 +67,7 @@ func _ready() -> void:
 		if child.has_signal("destroyed_building"):
 			child.destroyed_building.connect(_on_building_destroyed)
 	
+## Zählt zerstörte Gebäude; sind alle zerstört, ist das Level gewonnen.
 func _on_building_destroyed() -> void:
 	counter_building += 1
 	if counter_building == len(get_tree().get_nodes_in_group("buildings")):
@@ -71,6 +75,7 @@ func _on_building_destroyed() -> void:
 		hud.process_mode = Node.PROCESS_MODE_DISABLED
 		win_screen.get_child(3).play()
 
+## Prüft das Tornado-Limit und steuert das Platzieren mit der Maus.
 func _process(_delta: float) -> void:
 	tornado_level = Global.tornado_level
 	
@@ -129,6 +134,7 @@ func _process(_delta: float) -> void:
 	
 	
 	
+## Erzeugt einen Tornado, der platziert und ausgerichtet wird.
 func spawn_tornado():
 	hud.disable_button()
 	var instance = tornado.instantiate()
@@ -139,6 +145,7 @@ func spawn_tornado():
 	placing = true
 	
 	
+## Erzeugt ein Erdbeben zum Platzieren.
 func spawn_earthquake():
 	hud.disable_button()
 	var instance = earthquake.instantiate()
@@ -149,6 +156,7 @@ func spawn_earthquake():
 	e_placing = true
 	
 	
+## Erzeugt einen Blitz zum Platzieren.
 func spawn_lightning():
 	hud.disable_button()
 	var instance = lightning.instantiate()
@@ -158,10 +166,12 @@ func spawn_lightning():
 	t_placing = true
 	
 	
+## Startet eine Flutwelle.
 func spawn_tsunami():
 	var instance = tsunami.instantiate()
 	add_child(instance)
 
+## Blendet die Wasserebene zum Flutstand ein.
 func flood():
 	match Global.flood_level:
 		1:
@@ -174,6 +184,7 @@ func flood():
 			pass
 
 
+## Zeigt den Verloren-Bildschirm.
 func _on_hud_lost() -> void:
 	lose_screen.show()
 	hud.process_mode = Node.PROCESS_MODE_DISABLED

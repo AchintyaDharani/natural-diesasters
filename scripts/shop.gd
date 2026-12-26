@@ -1,4 +1,5 @@
 extends Control
+## Shop: Auswahl der Upgrade-Bäume.
 
 @onready var tornado = preload("res://scenes/tornado_tree.tscn")
 @onready var earthquake = preload("res://scenes/earthquake_tree.tscn")
@@ -16,6 +17,7 @@ var tree_open = false
 
 
 
+## Ordnet die Buttons im Kreis an.
 func _ready() -> void:
 	var phi = (2*PI)/ len(buttons_array)
 	var counter = 0
@@ -26,6 +28,7 @@ func _ready() -> void:
 		print(button.size)
 
 
+## Esc schliesst den Shop; zeigt den Namen beim Hovern.
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("esc") and tree_open == false:
 		backbtn._on_pressed()
@@ -47,29 +50,34 @@ func _process(_delta: float) -> void:
 		else:
 			label.text = ""
 
+## Öffnet den Tornado-Baum.
 func _on_tornado_pressed() -> void:
 	tree_open = true
 	var instance = tornado.instantiate()
 	add_child(instance)
 
 
+## Schliesst den Shop.
 func _on_back_pressed() -> void:
 	get_parent().shop_open = false
 	self.queue_free()
 
 
+## Öffnet den Erdbeben-Baum.
 func _on_earthquake_pressed() -> void:
 	tree_open = true
 	var instance = earthquake.instantiate()
 	add_child(instance)
 
 
+## Öffnet den Blitz-Baum.
 func _on_lightning_pressed() -> void:
 	tree_open = true
 	var instance = lightning.instantiate()
 	add_child(instance)
 
 
+## Öffnet den Flut-Baum.
 func _on_flood_pressed() -> void:
 	tree_open = true
 	var instance = flood.instantiate()

@@ -1,4 +1,5 @@
 extends Control
+## Upgrade-Baum: Erdbeben.
 
 @onready var tree = $ScrollContainer/CenterContainer/VBoxContainer
 @onready var list = []
@@ -9,16 +10,16 @@ var explanations = [
 	"Increases damage by 50%
 	Triples the size",
 	
-	"Increases damage by 33%
+	"Increases damage by 67%
 	Increases size by 33%",
 	
-	"Increases damage by 25%
+	"Increases damage by 40%
 	Increases size by 0%",
 	
-	"Increases damage by 20%
+	"Increases damage by 43%
 	Increases size by 50%",
 	
-	"Increases damage by 50%
+	"Increases damage by 25%
 	Increases size by 33%"
 ]
 @onready var back: TextureButton = $"Top Right/HBoxContainer/Back"
@@ -28,6 +29,7 @@ var explanations = [
 @onready var texture_button_4: TextureButton = $ScrollContainer/CenterContainer/VBoxContainer/TextureButton4
 @onready var texture_button_5: TextureButton = $ScrollContainer/CenterContainer/VBoxContainer/TextureButton5
 
+## Sammelt alle Upgrade-Buttons.
 func _ready() -> void:
 	for i in tree.get_children():
 		if i is TextureButton:
@@ -36,6 +38,7 @@ func _ready() -> void:
 
 
 
+## Schaltet die nächste Stufe frei und zeigt Beschreibung und Preis beim Hovern.
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("esc"):
 		self._on_back_pressed()
@@ -56,12 +59,14 @@ func _process(_delta: float) -> void:
 			label.text = ""
 			cost.text = ""
 
+## Schliesst den Upgrade-Baum.
 func _on_back_pressed() -> void:
 	self.get_parent().tree_open = false
 	self.queue_free()
 	back.get_child(0)._press_button()
 
 
+## Kauft Stufe 1, falls genug Münzen vorhanden sind.
 func _on_texture_button_1_pressed() -> void:
 	if Global.coins >= costs[0]:
 		Global.earthquake_level = 1
@@ -71,6 +76,7 @@ func _on_texture_button_1_pressed() -> void:
 		pass
 
 
+## Kauft Stufe 2, falls genug Münzen vorhanden sind.
 func _on_texture_button_2_pressed() -> void:
 	if Global.coins >= costs[1]:
 		Global.earthquake_level = 2
@@ -80,6 +86,7 @@ func _on_texture_button_2_pressed() -> void:
 		pass
 
 
+## Kauft Stufe 3, falls genug Münzen vorhanden sind.
 func _on_texture_button_3_pressed() -> void:
 	if Global.coins >= costs[2]:
 		Global.earthquake_level = 3
@@ -89,6 +96,7 @@ func _on_texture_button_3_pressed() -> void:
 		pass
 
 
+## Kauft Stufe 4, falls genug Münzen vorhanden sind.
 func _on_texture_button_4_pressed() -> void:
 	if Global.coins >= costs[3]:
 		Global.earthquake_level = 4
@@ -98,6 +106,7 @@ func _on_texture_button_4_pressed() -> void:
 		pass
 
 
+## Kauft Stufe 5, falls genug Münzen vorhanden sind.
 func _on_texture_button_5_pressed() -> void:
 	if Global.coins >= costs[4]:
 		Global.earthquake_level = 5

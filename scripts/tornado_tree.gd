@@ -1,4 +1,5 @@
 extends Control
+## Upgrade-Baum: Tornado.
 
 @onready var tree = $ScrollContainer/CenterContainer/VBoxContainer
 @onready var list = []
@@ -21,27 +22,28 @@ var explanations = [
 	Adds 1 more Tornado
 	Reduces cooldown",
 	
-	"Increases damage by 50%
+	"Increases damage by 25%
 	Increases size by 25%
 	Adds 1 more Tornado
 	Reduces cooldown",
 	
-	"Increases damage by 33%
+	"Increases damage by 30%
 	Increases size by 20%
 	Adds 1 more Tornado
 	Reduces cooldown",
 	
-	"Increases damage by 55%
+	"Increases damage by 23%
 	Increases size by 16%
 	Adds 1 more Tornado
 	Reduces cooldown",
 	
-	"Increases damage by 33%
+	"Increases damage by 41%
 	Increases size by 14%
 	Adds 1 more Tornado
 	Reduces cooldown",
 ]
 
+## Sammelt alle Upgrade-Buttons.
 func _ready() -> void:
 	for i in tree.get_children():
 		if i is TextureButton:
@@ -50,6 +52,7 @@ func _ready() -> void:
 
 
 
+## Schaltet die nächste Stufe frei und zeigt Beschreibung und Preis beim Hovern.
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("esc"):
 		self._on_back_pressed()
@@ -70,12 +73,14 @@ func _process(_delta: float) -> void:
 			label.text = ""
 			cost.text = ""
 
+## Schliesst den Upgrade-Baum.
 func _on_back_pressed() -> void:
 	self.get_parent().tree_open = false
 	self.queue_free()
 	back.get_child(0)._press_button()
 
 
+## Kauft Stufe 1, falls genug Münzen vorhanden sind.
 func _on_texture_button_1_pressed() -> void:
 	if Global.coins >= costs[0]:
 		Global.tornado_level = 1
@@ -85,6 +90,7 @@ func _on_texture_button_1_pressed() -> void:
 		pass
 
 
+## Kauft Stufe 2, falls genug Münzen vorhanden sind.
 func _on_texture_button_2_pressed() -> void:
 	if Global.coins >= costs[1]:
 		Global.tornado_level = 2
@@ -94,6 +100,7 @@ func _on_texture_button_2_pressed() -> void:
 		pass
 
 
+## Kauft Stufe 3, falls genug Münzen vorhanden sind.
 func _on_texture_button_3_pressed() -> void:
 	if Global.coins >= costs[2]:
 		Global.tornado_level = 3
@@ -103,6 +110,7 @@ func _on_texture_button_3_pressed() -> void:
 		pass
 
 
+## Kauft Stufe 4, falls genug Münzen vorhanden sind.
 func _on_texture_button_4_pressed() -> void:
 	if Global.coins >= costs[3]:
 		Global.tornado_level = 4
@@ -112,6 +120,7 @@ func _on_texture_button_4_pressed() -> void:
 		pass
 
 
+## Kauft Stufe 5, falls genug Münzen vorhanden sind.
 func _on_texture_button_5_pressed() -> void:
 	if Global.coins >= costs[4]:
 		Global.tornado_level = 5
