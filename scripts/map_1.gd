@@ -118,6 +118,7 @@ func _process(_delta: float) -> void:
 		hud.blur()
 		scene.position = mouse_pos
 		if Input.is_action_just_pressed("Click"):
+			move_child(scene,8)
 			e_placing = false
 			scene.activate()
 			hud.unblur()
@@ -150,7 +151,7 @@ func spawn_earthquake():
 	hud.disable_button()
 	var instance = earthquake.instantiate()
 	add_child(instance)
-	move_child(instance, 8)
+	move_child(instance, -1)
 	scene = instance
 	instance.scale = earthquake_scaling
 	e_placing = true
